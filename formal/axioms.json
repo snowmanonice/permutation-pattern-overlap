@@ -1,0 +1,805 @@
+{
+  "axioms": {
+    "BoardOverlap.criterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionEncoding.allowance": [
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionEncoding.baseline": [
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionEncoding.code_close": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionEncoding.code_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionEncoding.count_embeddings": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionEncoding.gap_mono": [
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionEncoding.growth": [
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionEncoding.offset_inc": [
+      "Quot.sound",
+      "propext"
+    ],
+    "DenseMasks.block_loss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DenseMasks.certify": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DenseMasks.conjunction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DenseMasks.density_and_rows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DenseMasks.dual_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DenseMasks.dyadic_tilt": [
+      "Quot.sound",
+      "propext"
+    ],
+    "DenseMasks.external_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DenseMasks.good_external": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DenseMasks.history_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DenseMasks.hit_end": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DenseMasks.long_history_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DenseMasks.mass_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DenseMasks.paired_quota": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DenseMasks.parameters": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DenseMasks.prefix_prices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DenseMasks.price_lemma": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DenseMasks.ratio_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DenseMasks.room": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DenseMasks.segment_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DenseMasks.self_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DenseMasks.untouched": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DenseMasks.violates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DenseMasks.weighted_intersection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DenseMasks.weighted_pairs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DenseMasks.wt_hits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ExchangeZones.packing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ExchangeZones.pad_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ExchangeZones.shell_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ExchangeZones.shielded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ExchangeZones.strip_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ExchangeZones.zone_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GridAudit.capacity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GridAudit.cols_le": [
+      "Quot.sound",
+      "propext"
+    ],
+    "GridAudit.decorated_recovery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GridAudit.first_special": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GridAudit.global_recovery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GridAudit.head_rule": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GridAudit.heads_equal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GridAudit.inhabited_grid": [
+      "Quot.sound",
+      "propext"
+    ],
+    "GridAudit.label_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GridAudit.label_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GridAudit.no_block_growth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GridAudit.no_split": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GridAudit.ordinary_weak": [
+      "Quot.sound",
+      "propext"
+    ],
+    "GridAudit.pattern_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GridAudit.pattern_symm": [],
+    "GridAudit.peak_rule": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GridAudit.peaks_equal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GridAudit.preceding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GridAudit.realizes_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GridAudit.recover_cell": [
+      "Quot.sound",
+      "propext"
+    ],
+    "GridAudit.rows_le": [
+      "Quot.sound",
+      "propext"
+    ],
+    "GridAudit.same_block": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GridAudit.same_rows": [
+      "Quot.sound",
+      "propext"
+    ],
+    "GridAudit.special_same": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GridAudit.swapped_weak": [
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoryAudit.anchors_survive": [
+      "propext"
+    ],
+    "HistoryAudit.axis_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoryAudit.four_edges": [
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoryAudit.high_decode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoryAudit.high_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoryAudit.history_recovery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoryAudit.low_decode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoryAudit.low_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoryAudit.max_unique": [
+      "propext"
+    ],
+    "HistoryAudit.pattern_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoryAudit.prefix_core_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoryAudit.prefix_subset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoryAudit.realizes_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoryAudit.residual_descent": [
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoryAudit.residual_subset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoryAudit.row_descent": [
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoryAudit.segment_anchors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoryAudit.segment_order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoryAudit.segment_witness": [
+      "propext"
+    ],
+    "HistoryAudit.strip_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoryAudit.strip_no_growth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoryAudit.strip_recovery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LostPrefix.deck_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LostPrefix.loss_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LostPrefix.match_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LostPrefix.match_suffix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LostPrefix.overlap_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LostPrefix.quantitative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LostPrefix.split_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LostPrefix.strict_gain": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LostPrefix.surviving": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LostPrefix.swallowed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LostPrefix.variants_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkedSurplus.all_marked": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkedSurplus.at_C": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkedSurplus.at_Q": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkedSurplus.at_V": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkedSurplus.base_subset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkedSurplus.below_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkedSurplus.bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkedSurplus.card_box": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkedSurplus.card_sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkedSurplus.cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkedSurplus.get_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkedSurplus.good_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkedSurplus.high_c": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkedSurplus.last_T": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkedSurplus.low_v": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkedSurplus.lower_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkedSurplus.mark_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkedSurplus.mark_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkedSurplus.mem_box": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkedSurplus.old_cut": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkedSurplus.peak": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkedSurplus.platform_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkedSurplus.platform_failure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkedSurplus.q_positions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkedSurplus.recover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkedSurplus.shared": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkedSurplus.short_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkedSurplus.sliced": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkedSurplus.split_occ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkedSurplus.surplus_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkedSurplus.tilted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkedSurplus.total_error": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MarkedSurplus.upper_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MultiplicityTheorem.density_loss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MultiplicityTheorem.joint_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MultiplicityTheorem.labels": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MultiplicityTheorem.scaled_product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MultiplicityTheorem.switch_order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MultiplicityTheorem.switch_same": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OrderApplication.discount": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OrderApplication.gap_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OrderApplication.increasing_limit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OrderApplication.parity_product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OrderApplication.zone_inside": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OrderCapacity.budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OrderCapacity.parity_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OrderCapacity.prescribed_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OrderCapacity.tangent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OverlapMultiplicity.both_sides": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OverlapMultiplicity.exterior_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OverlapMultiplicity.exterior_uniform": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OverlapMultiplicity.fresh": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternExchange.disjoint_product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternExchange.normalize": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternExchange.off_block": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternExchange.on_block": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternExchange.one_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternExchange.restore": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternExchange.still_allowed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternGeometry.fibre_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternGeometry.image_word": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternGeometry.same_word": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternGeometry.shape_ranks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PatternGeometry.subword": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "declarations": 162,
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "registry": "8a996b642f87380d1fd98d5e5764b672fcdc74ba",
+  "source_sha256": {
+    "Bridge.lean": "5a345992ba72eca07416a61f888a3a2b21a5aa6d0b8d62af3ea15a0f30736706",
+    "Capacity.lean": "9d7925687df9b10bb7773c76bf7810a39723a9d543b905e2bc7f8a397c5c3215",
+    "Combined.lean": "ee979b25e4de462d4c2b9e25e97c41d464eaee6e3c1e97415f1ab3d11487ed75",
+    "Density.lean": "9ca9f44f4f8b2e2d53ce22da8f29d33adf206898c66d6ab04eb1f0ec50ed38e0",
+    "Encoding.lean": "2e8500575bd59b98047e4afe6b060aea869e1285579c1c274ca29cce1945f96d",
+    "Exchange.lean": "3aacc5e57cea899a4c2b770e87f61cb2feff38d0509657dff7e28b8ab5beb4d1",
+    "Finite.lean": "9a5ca4d1dad7f471b084526323194b26aa709eaa04c56db979d8c9599d4f2b0c",
+    "GridRecovery.lean": "c650949cc6f552729af9f8764c1f53c58e09427ce0b1c6eb02214d9ff4d99372",
+    "History.lean": "d5d0722bf233a9811464b4c0056a687fad975f369f93efb6b4c415e6e03bb06b",
+    "InitialOrder.lean": "d9fd40292044bf2b44ccf3fc250cf0751db11a44e1e2b2ceb42e97944064d9b3",
+    "Overlap.lean": "04fd4e5da04b47d0c88ceb52295a63a124588ce216956f9704b5f6c622f3ab34",
+    "Switch.lean": "cafe8d552d7a5fda164b17d7bdf8fe81053a2359dd544b4dbaa43117dcbdc39f",
+    "Zones.lean": "1046e289b6b08656423ac52e9d8b7d3d2e27811851cbb6a4dfb02f7b3d044f8e"
+  }
+}

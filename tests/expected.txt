@@ -1,0 +1,8 @@
+finite arithmetic only {'n': 3892051968, 'm': 1946025984, 'a': 64, 'L': 3211262, 'p': 1792, 'q': 1792, 's': 802816, 'g': 68, 'D': 6422526, 'e': 1721236966, 'k': 2170815001}
+density loss < 211/10^12, R > 10^3671
+exact tests of parity product bound 8490
+scaled test only {'seed': 371823, 'p': 28, 'q': 24, 's': 100, 'g': 7, 'L': 398, 'D': 1342, 'e': 359654, 'k': 360349, 'n': 720004}
+full recovery 27 scaled words including all 269 grids each
+distinct matching witnesses 81 length 496636
+exact product of row choices in this sample (not enumerated) 1272559414108166553600000
+All 81 fresh by prefix length 496283 > 360349 (not exhaustive in X).

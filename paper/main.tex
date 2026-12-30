@@ -1,0 +1,821 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=1.06in,top=1.03in,bottom=0.98in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{15,66,82}
+\definecolor{link}{RGB}{0,86,125}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+pdftitle={Pattern Overlap in Permutations with Many Distinct Patterns and Prescribed Initial Orders},
+pdfauthor={snowmanonice}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\pat}{\operatorname{pat}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ov}{\mathcal O}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2.1pt}
+\raggedbottom
+\pagestyle{myheadings}
+\markright{{\upshape\scshape\small snowmanonice}\quad\textbar\quad\small Pattern overlap and prescribed orders}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{ink}\small\textsc{Combinatorics}\hfill Research preprint \enspace v1.0 \enspace / \enspace 30 December 2026}
+\par\vspace{3pt}\hrule\vspace{18pt}
+{\noindent\color{ink}\LARGE\bfseries
+Pattern Overlap in Permutations with Many\\[3pt]
+Distinct Patterns and Prescribed Initial Orders\par}
+\vspace{8pt}
+\noindent{\large\href{https://github.com/snowmanonice}{snowmanonice}}
+\hfill{\small AI-assisted research \enspace$\cdot$\enspace Partial Lean verification}
+\vspace{8pt}
+
+\begin{abstract}
+Moving the maximum of a permutation from one cut to another can produce many
+patterns common to the two placements but absent after deletion of the maximum.
+We study this overlap relative to the number of exterior choices, with a correction
+for patterns admitting several cut marks. Write $\mu(w)=|\D(w)|/2^{|w|}$, where
+$\D(w)$ collects the distinct classical patterns of all lengths, including zero.
+For $m=\lceil\delta n\rceil$ we require every restriction to the smallest $r$
+values, $m\le r\le n$, to have $\mu\ge 2^{-r/2^a}$.
+Let $\Lambda$ be the greatest number of smallest values whose order can be
+prescribed arbitrarily while still allowing the corrected overlap ratio to exceed one.
+For $a\to\infty$ and $a=O(n^{1/3})$, we prove
+$m/\Lambda=a-\log_2 a+O(1)$.
+For $a=o(\sqrt n)$ tending to infinity and any fixed $0<\eta<\delta$,
+the logarithm of the largest ratio has order $n\log a/a$ uniformly over
+prescribed orders on $\lfloor\eta n/a\rfloor$ values.
+The construction uses paired rows in two interlaced grids.
+These results concern relaxations of the exact greedy rule in OEIS A371822.
+\end{abstract}
+
+\section{Two cuts and a question about stability}
+
+For a word $w$ of distinct numbers, $\pat(w)$ replaces each letter by its
+rank in $w$, starting at one. Subwords may skip positions. The set $\D(w)$
+contains the patterns of all subwords of $w$. Its normalized size $\mu(w)$
+is the fraction of subsets one can retain if their patterns must be distinct.
+For example, the words $132$ and $213$ have different patterns of length
+three, but both contain $12$ and $21$.
+
+The greedy construction in OEIS A371822 inserts a new largest value, permits
+cyclic shifts, maximizes the number of distinct patterns and resolves ties by
+lexicographic order. A371823 records the counts by length \cite{OEIS}.
+An intermediate question in a proposed proof of the conjecture about
+length $n-2$ patterns compares two placements of a maximum
+\cite{parent,cut}. We ask how much of the greedy rule that comparison needs.
+
+\subsection{The corrected overlap ratio}
+
+Write a permutation of $[n]=\{1,\dots,n\}$ as $\pi=A\,n\,J\,C$.
+The short word is $w=AJC$ and the other placement is
+$\pi'=AJ\,(n+1)\,C$. The unused value in $\pi'$ does not affect patterns.
+Set
+\[
+ X=\D(w),\qquad Y=\D(\pi),\qquad Z=\D(\pi'),\qquad
+ B=2^{|A|+|C|},\qquad \ov=|(Y\cap Z)\setminus X|.
+\]
+For an occurrence in $\pi$ of a pattern $\sigma\in Y\setminus X$, mark it
+by the number of selected letters in $A\,n\,J$. Let $M(\sigma)$ be its set
+of possible marks. Define
+\begin{equation}\label{eq:ratio}
+ S=\sum_{\sigma\in Y\setminus X}(|M(\sigma)|-1),\qquad
+ \rr=\frac{2\ov}{2B+S}.
+\end{equation}
+Every such occurrence uses $n$. Since $X\subseteq Y\cap Z$, the proposed
+inequality for this pair of cuts is precisely $\rr\le1$. Indeed, in the
+notation of \cite{parent} the set $W$ of marked patterns has cardinality
+$|Y\setminus X|+S$. The choices exterior to the two cuts are exactly the
+choices in $A$ and $C$. This paper studies rightward moves.
+Reversing a permutation and both placements gives the leftward version:
+each mark is complemented in the length of its pattern. We will neither
+assume nor infer invariance of the greedy rule under reversal.
+
+\subsection{Restrictions and main results}
+
+Let $\pi_r$ be the restriction of $\pi$ to values in $[r]$, in their original
+order. Fix integers $1\le m\le n$ and $a\ge48$. We impose
+\begin{equation}\label{eq:dense}
+ \mu(\pi_r)\ \ge\ 2^{-r/2^a}\qquad(m\le r\le n).
+\end{equation}
+The logarithm $\log$ is natural unless its base is specified. In asymptotic
+statements $m=\lceil\delta n\rceil$ with $0<\delta\le1$ fixed.
+
+Define $\Lambda(n,m,a)$ as the largest $L\in\{0,\dots,m\}$ for which
+\emph{every} permutation $\tau$ of $[L]$ has an extension $\pi$ with
+$\pi_L=\tau$, satisfying \eqref{eq:dense} and admitting cuts with $\rr>1$.
+Set $\Lambda=0$ if there is no such $L$. The smallest letters need not be
+consecutive in position. For a fixed $\tau$, write $R_n(\tau;m,a)$ for the
+maximum ratio over these extensions and cuts, dropping the condition
+$\rr>1$. Existence in the ranges below follows from the construction.
+
+\begin{theorem}\label{th:cap}
+If $a\to\infty$ and $a=o(\sqrt n)$, then
+\[
+ \frac{m}{\Lambda(n,m,a)}
+ =a-\log_2 a+O_\delta(1+a^3/n).
+\]
+In particular the error is $O_{\delta,C}(1)$ when $a\le C n^{1/3}$ for
+fixed $C$. The extensions giving the lower bound on $\Lambda$ in the proof
+satisfy $\log\rr=\Omega_\delta(n\log a/a^2)$.
+\end{theorem}
+
+\begin{theorem}\label{th:scale}
+Fix $0<\eta<\delta$. If $a\to\infty$ and $a=o(\sqrt n)$, then uniformly in
+orders $\tau$ of $[\lfloor\eta n/a\rfloor]$,
+\[
+ \log R_n(\tau;m,a)=\Theta_{\delta,\eta}(n\log a/a).
+\]
+The upper bound needs only the density assumption at $r=n$.
+\end{theorem}
+
+\begin{cor}\label{cor:near}
+For any fixed $0<\eta<\delta$, take $a=\lceil2\log_2 n\rceil$. For every
+order as in Theorem~\ref{th:scale} there are extensions achieving
+$\log\rr=\Omega_{\delta,\eta}(n\log\log n/\log n)$ for which each step
+$r=m,\ldots,n$ attains at least $1-1/n$ times the best score available
+from its own predecessor by insertion and optional cyclic shift.
+\end{cor}
+\begin{proof}
+The actual step inserts $r$ without rotating. Every candidate at step $r$
+has at most $2^r$ patterns, and $2^{-r/2^a}\ge 1-r/2^a\ge1-1/n$.
+\end{proof}
+
+One may prescribe the order of an actual greedy row. There is no score
+requirement in the intervening steps before $m$. In general the lower bound
+in \eqref{eq:dense} converges uniformly to one only if $n/2^a\to0$.
+In particular, none of these statements settles the exact greedy comparison
+or the OEIS conjecture.
+
+\paragraph{Background.}
+Albert, Coleman, Flynn and Leader \cite{ACFL} used grids to produce
+permutations realizing $(1-o(1))2^n$ distinct patterns. Miller \cite{Miller}
+refined the extremal estimates. The geometry of nearby points also plays
+a role in the study of permutations in which all patterns of a fixed large
+length are distinct \cite{BHT}. We use grid decoding and local exchanges
+for two simultaneous requirements: controlling a marked intersection across
+two cuts, and controlling all late restrictions of the same extension.
+The elementary correlation inequality used below is the product-measure
+inequality of Harris \cite{Harris}. We include the argument for fair bits.
+
+\section{Upper bounds by local exchanges}\label{sec:upper}
+
+Plot a permutation as its points $({\rm position},{\rm value})$.
+For two points $u,v$, let $I(u,v)$ consist of all points lying between
+their positions \emph{or} between their values, endpoints included.
+If a subset meets $I(u,v)$ only at $v$, replacing $v$ by $u$ preserves
+the pattern. All remaining points are on the same side of both endpoints
+in each order. For any family of disjoint sets $I(u,v)$, fix an orientation
+on each. Every pattern has a representative avoiding the one forbidden
+state on each set. The replacements on disjoint sets can be performed
+successively. Thus the normalized number of patterns is at most
+\begin{equation}\label{eq:product}
+ \prod_I (1-2^{-|I|}).
+\end{equation}
+
+\subsection{An obstruction to prescribing more letters}
+
+\begin{prop}\label{prop:gap}
+If the smallest $L$ letters of a permutation of $[m]$ occur in increasing
+order and its normalized pattern count is at least $2^{-m/2^a}$, then
+\[
+ (a-\lceil\log_2 a\rceil-3)(L-1)\le m .
+\]
+\end{prop}
+\begin{proof}
+Suppose $L\ge2$. Let $d_i$ be the positive gap between the positions of
+$i$ and $i+1$ for $1\le i<L$. The sum of the gaps is at most $m-1$.
+For either parity class $P$ of indices the corresponding sets $I$ are
+disjoint closed position intervals of sizes $d_i+1$, since the values are
+consecutive. By \eqref{eq:product} and $1-x\le e^{-x}$,
+\[
+ 2^a\sum_{i\in P}2^{-d_i-1}\le m\log 2\le m.
+\]
+Set $z=\lceil\log_2 a\rceil$, $t=a-z$. For integral $d$ we have
+$t+1-d\le2^{t-d}$, by $h+1\le2^h$ for nonnegative integral $h$ and
+by the sign of the left side otherwise. Summing over both classes gives
+$(t+1)(L-1)\le m+4m/2^z$. Since $t\le2^z$, we have
+$(t-3)(2^z+4)\le(t+1)2^z$. This proves the claim.
+\end{proof}
+
+In particular this bound applies to $\Lambda$ by taking the prescribed
+order increasing and inspecting only $\pi_m$.
+
+\subsection{One finite bound for multiplicities and overlap}
+
+\begin{prop}\label{prop:finiteupper}
+For every positive integer $b$ there are integers $v\ge0$ and
+$0\le h\le n$ such that
+\begin{equation}\label{eq:two}
+ \mu(\pi)\le (1-4^{-b})^v,\qquad
+ \frac{\ov}{B}\le 2^{8vb^2}
+ \binom{h+\lfloor(n-h)/b\rfloor}{h}^{\!2}.
+\end{equation}
+The right side of the second bound also bounds the multiplicity of
+each individual pattern in $\pi$.
+\end{prop}
+
+\begin{proof}
+Call two distinct points close when both coordinate differences are
+strictly less than $b$. Choose a maximal family of disjoint sets $I$
+of close pairs and let $v$ be its size. Each has at most $2b$ points.
+Equation~\eqref{eq:product} gives the first bound. Their union $U_0$
+contains at most $2bv$ points.
+
+Let $E_0$ contain all endpoints of all close pairs. Each close pair has
+its set $I$ meeting $U_0$ by maximality. For a point in that intersection,
+one of its coordinates lies between the corresponding endpoint coordinates.
+In that coordinate both endpoints are at distance less than $b$ from it.
+A point of $U_0$ has at most $2(2b-1)$ points in the union of these two
+coordinate strips. Consequently
+\[
+ |E_0|\le2(2b-1)|U_0|\le8vb^2 .
+\]
+
+For an occurrence of a fixed pattern $\sigma$ of length $d$, write
+$x_1<\cdots<x_d$ for the chosen positions and $y_1<\cdots<y_d$ for the
+chosen values. The $i$th point is $(x_i,y_{\sigma(i)})$. Record the
+selected subset of $E_0$ and two nondecreasing lists
+\[
+ \left(\floor{\frac{x_i-i}{b}}\right)_{i=1}^d,\qquad
+ \left(\floor{\frac{y_j-j}{b}}\right)_{j=1}^d .
+\]
+If two records agree, corresponding points either coincide or form a close
+pair. The indices occupied by exceptional points therefore agree. In these
+slots the same recorded subset occurs in position order. This identifies
+the full occurrence. Each list takes values in $[0,\lfloor(n-d)/b\rfloor]$.
+Counting nondecreasing lists by stars and bars and maximizing over $d$
+gives the stated multiplicity bound with $h$ any maximizing length.
+
+Finally, choose for each common new pattern one occurrence in each placement.
+Both must use the inserted maximum. Write them as $x\,n\,y$ and
+$u\,(n+1)\,z$, respectively, with $x$ from $A$ and $z$ from $C$.
+For fixed exterior choices $x,z$, the first suffix $y$ must have the pattern
+of $z$, since the maximum has the same relative position in both occurrences.
+Each choice of $y$ determines the entire first pattern, and $y$ is a subword
+of $\pi$. The multiplicity bound applies to $y$ in the original coordinates
+of $\pi$. There are $B$ exterior choices.
+\end{proof}
+
+Take $b=\lfloor a/4\rfloor$. Combining \eqref{eq:dense} at $n$ with
+\eqref{eq:two} yields $v\le n(\log 2)4^b2^{-a}\le n2^{-a/2}$.
+If $c=\lfloor(n-h)/b\rfloor>0$, then
+\[
+ \log\binom{h+c}{c}\le c\log(\mathrm e n/c)\le(n/b)\log(\mathrm e b)
+\]
+by monotonicity of $x\log(\mathrm e n/x)$ for $0<x\le n$. For $c=0$
+the logarithm vanishes. Since $S\ge0$, this proves
+\begin{equation}\label{eq:up}
+ \log\max(1,\rr)=O(n\log a/a).
+\end{equation}
+
+\clearpage
+\section{A finite construction}\label{sec:construction}
+
+\begin{theorem}\label{th:finite}
+Put $j=\lfloor\log_2 a\rfloor$, $g=a-j+10$ and $q=16(a+48)$.
+Given positive integers $p,s$, set
+\[
+ L=4s-2,\quad D=2pq-2,\quad d=pq-2,\quad
+ e=267D+2d=268D-2,\quad k=n-e-1 .
+\]
+Suppose
+\begin{equation}\label{eq:fit}
+ \begin{gathered}
+ p\ge q,\qquad 2L\le D,\qquad s\ge4(a+4),\\
+ e+L+4sg+1\le m\le n,\qquad k\ge e+L,\qquad n\le 2^a p .
+ \end{gathered}
+\end{equation}
+For each order of $[L]$ there is an extension to $[n]$ satisfying
+\eqref{eq:dense} and admitting cuts with
+\begin{equation}\label{eq:gain}
+ \rr\ge \tfrac13(q/16)^p=\tfrac13(a+48)^p.
+\end{equation}
+\end{theorem}
+
+The construction has two parts. A prefix $K$ keeps the prescribed letters
+separated at every required length. In the remaining word, two pairs of
+grids allow a choice of a threshold in each row. Changing a threshold changes
+a comparison across the peak while preserving agreement between its two
+placements. Extra blocks make the thresholds compatible with the mark count.
+
+\subsection{The grids and their value order}
+
+Use zero-based grid coordinates. A basic grid of height $h$ and width $q$
+omits $(0,0)$ and $(h-1,q-1)$. Read by rows, from left to right, and
+assign ranks by columns, from top to bottom. Large grids have height $2p$
+and small ones height $p$. A direct sum concatenates blocks so that their
+value intervals are increasing. Let $F,G,T,Q$ be direct sums of respectively
+$68,64,68,65$ large grids. Add two small grids $P,C$ and two large ones
+$R_0,V$. The short word has the form $KE$, where
+\[
+ U=FPG R_0T,\qquad J=VQ,\qquad E=UJC.
+\]
+Thus $|U|=201D+d$, $|J|=66D$, $|E|=e$. The placements are
+\begin{equation}\label{eq:word}
+ \begin{aligned}
+ \pi  &=K\,F\,P\,G\,R_0\,T\,\,n\,\,V\,Q\,C,\\
+ \pi' &=K\,F\,P\,G\,R_0\,T\,V\,Q\,\,(n+1)\,\,C.
+ \end{aligned}
+\end{equation}
+Allocate the integers from $L+1$ to $L+e$ to $E$ in the value order
+\[
+ F<(P,V)<G<(R_0,C)<T<Q .
+\]
+Within each parenthesis, sort by triples $(b,i,z)$, where $b$ is the
+column. In small row $i$ use $z=1$. In large row $2i+\epsilon$, with
+$\epsilon=0,1$, use $z=2\epsilon$ in $R_0$ and $z=2-2\epsilon$ in $V$.
+Thus each column of $V$ has its paired rows reversed in value. Only existing
+cells receive ranks. In particular $U$ by itself has the pattern of a
+direct sum of ordinary grids.
+
+\subsection{The prefix and its restrictions}
+
+The $k-L$ high letters of $K$ are $L+e+1,\ldots,n-1$. Fill an $s$-row
+rectangle by columns, allowing one last incomplete column filled from the
+top, and read it by rows. No corners are deleted. In each row split the high
+letters into four segments of lengths $g,g,g$ and the remainder.
+Number all $4s$ segments in reading order. Insert one low letter at the
+start of each segment except the very first and very last. These $4s-2$
+letters are $[L]$ in the prescribed order.
+
+In the restriction to $[r]$, $m\le r\le n$, the core $E$ and all low letters
+remain. The peak is present only for $r=n$. The high rectangle has
+\[
+ w_r=\floor{\frac{\min(r,n-1)-e-L}{s}}
+\]
+full columns and $v_r$ points in a possible last column, with $v_r$ the
+corresponding remainder. By \eqref{eq:fit}, $w_r\ge4g$, so all four
+segments in each row retain at least $g$ letters with their original indices.
+The two unmarked end segments will make the prefix recognizable even after
+temporarily removing the largest selected letter.
+
+\section{Counting and decoding selections}\label{sec:decode}
+
+\subsection{Increasing tests}
+
+Independently select each available letter with probability $1/2$. Call a
+selection at length $r$ good if it passes the following tests.
+\begin{enumerate}
+ \item In each grid of $E$, every row has a hit in each of the first and
+ last bands of $\lfloor q/3\rfloor$ columns. Every column has a hit in
+ each of the top and bottom bands of $\lfloor h/3\rfloor$ rows. A hit is
+ a selected point.
+ \item Apply the same tests to the complete $s$ by $w_r$ rectangle in $K$,
+ using its own dimensions. If $v_r>s/2$, require the partial column to hit
+ the first $\lfloor s/3\rfloor$ rows. Require each of the $4s$ high segments
+ to be hit by a high point.
+ \item In each of $T$ and $Q$, pair the first 64 grids into 32 disjoint pairs.
+ In every row of each pair require at least $q/8$ columns among
+ $1,\ldots,q-2$ with both corresponding points selected.
+\end{enumerate}
+In particular $T$ and $Q$ each have at least
+$64\cdot2p\cdot q/8=8D+16$ selected points.
+
+An \emph{exterior selection} at length $n$ specifies choices in $K,U,C$ only.
+There are $B=2^{k+|U|+d}$ possibilities. For a good exterior selection, keep
+the tests on the available grids, drop those on $V,Q$, and additionally
+apply the paired-row quota in test 3 to the small pair $P,C$.
+
+\begin{lemma}\label{lem:mass}
+At every $m\le r\le n$ the proportion of good selections is at least
+$2^{-r/2^a}$. The proportion of good exterior selections is at least $2^{-p}$.
+\end{lemma}
+\begin{proof}
+Write $x=2^{-a-4}$ and $\ell=a+48$. We have $8j\le a$ for $a\ge48$,
+as is seen first on $[48,64)$ and then on consecutive dyadic intervals.
+Thus $4g\ge3(a+4)$, $a\le2g$ and $4sa\le2m$.
+
+Each edge test has at least $a+4$ available points. This follows from
+$p\ge q=16\ell$, at most one missing corner per row or column, and the
+bounds on $s,w_r$. The partial-column test, when used, also has this many.
+Each such failure probability is at most $x$. For a single paired-row
+quota the number $H$ of double hits has distribution
+$\operatorname{Bin}(q-2,1/4)$. Therefore
+\[
+ \Pr(H<q/8)\le 2^{2\ell}\mathbb E[2^{-H}]
+ =2^{2\ell}(7/8)^{16\ell-2}\le 2^{1-\ell}\le x,
+\]
+using $8\cdot7^{16}<8^{16}$ and $(8/7)^2<2$.
+
+Each high segment is missed with probability at most
+$2^{-g}\le a\,2^{-a-10}\le ax/2$. Since $ax\le1$,
+\[
+ (1-x)^a\le(1+ax)^{-1}\le1-ax/2 .
+\]
+Give these tests weight $a$ and every other test weight one. A test of
+weight $w$ succeeds with probability at least $(1-x)^w$. The ordinary
+tests number at most $4r$. Indeed, the $2(h+\text{width})$ edge tests
+in each complete or corner-deleted grid are bounded by its point count,
+there is at most one partial-column test, and distinct quota tests use
+disjoint groups of points. The total weight is at most $4r+4sa\le8r$.
+For exterior selections use $n$ in place of $r$.
+
+All tests are increasing in the set of selected letters. For two increasing
+events on independent fair bits, condition on the final bit and induct on
+the number of bits. If the conditional probabilities are $b_0\le b_1$
+and $c_0\le c_1$, then the average of the conditional products exceeds
+the product of the averages by $(b_1-b_0)(c_1-c_0)/4\ge0$. Iteration
+gives a product lower bound for the simultaneous success probability.
+Now $(1-x)^{8\cdot2^a}\ge1/2$ by Bernoulli's inequality. Hence
+$(1-x)^{8r}\ge2^{-r/2^a}$, and $2^{-n/2^a}\ge2^{-p}$ by
+\eqref{eq:fit}. Each restriction is counted separately.
+\end{proof}
+
+\subsection{Decoding one grid}
+
+\begin{lemma}\label{lem:grid}
+On a corner-deleted grid satisfying the edge tests, the selected pattern
+determines every selected cell. The same holds for a known direct sum of
+such grids.
+\end{lemma}
+\begin{proof}
+In reading order, values increase within each row. A change of row
+produces a descent from the right band to the left band. This recovers
+the row of each point. Read these row indices in increasing order of
+value. Within a column of an ordinary grid they increase. In $V$ any
+downward jump within a column has size at most one. At a column break
+the previous index is at least $h-\lfloor h/3\rfloor-1$ and the next
+at most $\lfloor h/3\rfloor$, even under the adjacent swaps. Thus a
+drop of at least two identifies exactly the column breaks. All rows
+and columns are occupied.
+
+Every internal cut of a selected grid is crossed by an inversion. For a cut
+inside the first row, use the first selected point and a later point of
+column zero, since the upper left corner is absent. Inside the last row,
+use an earlier point of the last column and the last selected point.
+For all remaining cuts use the last selected point of the first row and
+the first selected point of the last row. Consequently the cuts at which
+all earlier values are smaller than all later ones are exactly the block
+boundaries of a direct sum. Recover the blocks before decoding them.
+\end{proof}
+
+\subsection{Separating the prefix, the peak and the core}
+
+\begin{lemma}\label{lem:decode}
+For fixed $r$ a good selection is determined by its pattern. A good exterior
+selection is determined by the two patterns selected in $KU$ and in $C$.
+\end{lemma}
+\begin{proof}
+First consider an entire good selection. Temporarily delete its maximum,
+remembering the position, and standardize again. The deleted point is
+either the old peak or a high letter of $K$. The first selected point
+comes from the first high segment. Both final segments in the last row
+supply high points greater than this first point by column order, with
+no intervening low letter. Thus the first point survives, and the last
+surviving point of $K$ is high and greater than the first. Every point
+of $E$ is below the first.
+
+Find the shortest nonempty prefix whose nonempty complement on the right
+has a consecutive interval of ranks in this shortened word. It is precisely
+the surviving selection of $K$. The suffix from $E$ has consecutive ranks
+because every prefix letter lies above or below all of $E$. At an earlier
+cut the suffix would contain the final high letter of $K$ and a letter of
+$E$, but omit the first letter, whose rank lies strictly between them.
+If the recovered prefix length is $u$, the deleted maximum belonged to
+$K$ exactly when its original one-based position was at most $u+1$.
+Otherwise it was the peak, preceded by at least one selected point of $U$
+after $K$. Restore the letter if it belongs to $K$. For the exterior
+pattern on $KU$ the interval rule works directly without a deletion.
+
+Use any point of the separated core to classify the letters of $K$ as
+high or low. In the high subword, descents again identify row changes.
+In increasing value order, downward jumps in row number mark column
+changes. Each complete column is hit. If a partial column is hit and
+$v_r\le s/2$, its first selected row is above the bottom third of the
+previous full column. If $v_r>s/2$, the extra test ensures this drop.
+The column number of each selected high point is now known, including
+whether the partial column contributed. Each selected low letter sits
+immediately before the first selected high point of its own segment.
+Every segment has a hit, so its low-letter slot is determined.
+
+It remains to split the selected core $E$ after the peak and $K$ have been
+removed. At each point count earlier selected points of $E$ with greater
+value. In $V,C$ this count exceeds $8D$ because of $T$. Elsewhere only
+earlier points in the same grid can contribute, so the count is less
+than $D$. The positions with count above $2D$ are exactly two nonempty
+runs $V,C$ separated by $Q$, with $U$ before the first. Apply
+Lemma~\ref{lem:grid} to $U,Q,V,C$ separately. In the exterior case
+only $U$ and the separate pattern of $C$ remain to be decoded.
+\end{proof}
+
+Lemmas~\ref{lem:mass} and \ref{lem:decode} imply \eqref{eq:dense}.
+No uniqueness relative to selections failing the tests is needed.
+
+\section{Patterns created at both cuts}
+
+Write a star on a block for its selected subword. In the next two
+subsections start with good exterior selections, before choosing anything
+from $J$.
+
+\subsection{Discarding old patterns}
+
+A pattern in $X$ has an occurrence in $KE$. In that occurrence, consider
+the prefix strictly before the largest selected letter. If that letter is
+in $K$, the prefix comes entirely from $K$. If it is in $E$, the prefix
+cannot include a high letter of $K$. Thus at most $2^k+2^{e+L}$ different
+prefix patterns can arise. Discard every exterior selection for which
+$\pat(K^*U^*)$ is one of them. By the joint recovery in
+Lemma~\ref{lem:decode}, this costs at most
+\[
+ (2^k+2^{e+L})\,2^d\le 2^{k+1+d}\le B\,2^{-p-1}.
+\]
+Here $k\ge e+L$ and $|U|=201D+d\ge p+2$. Lemma~\ref{lem:mass} leaves
+at least $B\,2^{-p-1}$ exterior selections. A surviving prefix followed
+by a maximum and any smaller suffix now gives a pattern outside $X$.
+
+\subsection{A threshold in each row}
+
+For each small row $i$ choose $t_i\in\{0,\ldots,q\}$. Lift a selected
+small cell to a large grid by
+\[
+ (i,b)\longmapsto (2i+\ind_{\{b\ge t_i\}},b).
+\]
+Use the same thresholds to lift $P^*$ to $R_0$ and $C^*$ to $V$.
+Denote the resulting subwords by $\widehat P$ and $\widehat C$.
+The two missing corners in each source prevent hitting a missing corner
+in either target. Position order is preserved even at the switch to
+the second row. Within either lift, value order is preserved since a
+given column receives at most one point of each row pair.
+
+In the old placement select $K^*U^*\,n\,\widehat C$.
+In the new placement select
+\[
+ K^* F^* \widehat P\ \mathcal T\ (n+1)\ C^* ,
+\]
+where $\mathcal T$ copies the selected cells of $G^*R_0^*T^*$ into
+$TQ$ in order. This is possible since $64+1+68=68+65=133$ and all these
+blocks are ordinary large grids in direct sum on each side. In particular
+the new occurrence skips the original $P,G,V$.
+
+The only cross-comparisons requiring a check are those of $P^*$ against
+$\widehat C$ and of $\widehat P$ against $C^*$. If the first two entries
+$(b,i)$ of the triples differ they already decide both comparisons. At a
+common cell put $\epsilon=\ind_{\{b\ge t_i\}}$. Then
+\[
+ 1<2-2\epsilon\quad\Longleftrightarrow\quad
+ 2\epsilon<1\quad\Longleftrightarrow\quad b<t_i .
+\]
+All other comparisons follow from the separated value intervals and the
+identical choices in $K,F$. The two occurrences therefore have the same
+pattern.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{l|ccc|ccccc}
+column $b$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7\\ \hline
+lifted row offset $\epsilon$ & 0 & 0 & 0 & 1 & 1 & 1 & 1 & 1\\
+old $P$ versus lifted $C$ & $<$ & $<$ & $<$ & $>$ & $>$ & $>$ & $>$ & $>$\\
+lifted $P$ versus new $C$ & $<$ & $<$ & $<$ & $>$ & $>$ & $>$ & $>$ & $>$
+\end{tabular}
+\par\smallskip
+\emph{One interior row, showing its first eight columns with $t_i=3$.}
+\end{center}
+
+The maximum in the common pattern separates its prefix and suffix. Their
+patterns recover the original exterior choice by Lemma~\ref{lem:decode}.
+For each row let $I_i$ consist of the interior columns selected in both
+$P$ and $C$. Once the exterior choice is known, the comparisons at the
+corresponding positions determine how many members of $I_i$ precede
+$t_i$. All $1+|I_i|$ counts are attainable, independently by row.
+Consequently
+\begin{equation}\label{eq:ov}
+ \ov\ge B\,2^{-p-1}(q/8)^p .
+\end{equation}
+
+\subsection{Bounding the mark surplus}
+
+The next count uses all occurrences selecting the old peak, without
+requiring any grid tests. Fix two subsets of $A=KU$. Take $D_1$ to contain
+the low letters of $K$ and all of $F,P$, padded arbitrarily in $A$ to
+size $69D$. This is possible because $L+68D+d\le69D$.
+Take $D_2=F\cup G$ of size $132D$, identifying blocks with their letters.
+Every letter of $A$ smaller than some letter of $V$ belongs to $D_1$,
+and every letter of $D_2$ is smaller than every letter of $C$.
+
+Call a peak occurrence regular if it selects a letter of $T$ and, whenever
+it misses $Q$, selects fewer than $49D$ letters of $D_1$ and at least
+$49D$ of $D_2$. All regular occurrences of a given pattern in $Y\setminus X$
+have the same mark. In fact the last letter before the peak comes from $T$.
+The later letters after the peak that exceed this letter are exactly those
+from $Q$. When present, the last of these determines the mark. Otherwise,
+for each letter after the peak count smaller letters before the peak.
+For a letter of $V$ this number is less than $49D$, and for a letter of $C$
+it is at least $49D$. This identifies the boundary even if either block
+contributes no letters.
+
+For a pattern with $b$ marks, at least $b-1$ distinct marks therefore
+require irregular occurrences. Each occurrence has just one marked pattern.
+Hence $S$ is bounded by the total number of irregular occurrences, with no
+factor depending on the length of $C$.
+
+There are at most $B\,2^{66D-68D}$ peak selections missing $T$.
+Among the $B\,2^D$ peak selections missing $Q$, use the following estimate.
+For $hD$ specified positions the fraction selecting at least $zD$ is
+at most $((3/2)^h2^{-z})^D$, by taking the expectation of two raised to
+the selected count. The same argument applies to omissions. In $D_1$
+take $(h,z)=(69,49)$ for selections, and in $D_2$ take $(132,83)$ for
+omissions. Since
+\[
+ 2^8 3^{69}\le 2^{118},\qquad 2^5 3^{132}\le 2^{215},
+\]
+we obtain
+\begin{equation}\label{eq:surplus}
+ S/B\le 2^{-2D}+2^{-7D}+2^{-4D}\le1 .
+\end{equation}
+Equations~\eqref{eq:ov} and \eqref{eq:surplus} give
+$\rr\ge(q/16)^p/3$, completing the proof of Theorem~\ref{th:finite}.
+\hfill$\square$
+
+\section{Choosing the parameters}
+
+\begin{proof}[Proof of Theorem~\ref{th:cap}]
+For the whole range $a=o(\sqrt n)$ choose
+\[
+ s=\floor{\frac{m-536q^2}{4(g+538)}},\qquad
+ p=\max\left\{q,\ceil{\frac{4s}{q}}\right\}.
+\]
+Then $4s\sim m/a$, $s/q\to\infty$ and $pq\ge4s$. In particular
+$s\ge4(a+4)$ and $2L\le D$ eventually. Since $536q\le4s$ eventually,
+\[
+ e=536pq-538\le536q^2+537\cdot4s=o(n).
+\]
+It follows that $e+L+4sg+1\le m$ and $n\ge2e+L+1$ for all sufficiently
+large $n$. Also $p\ge4s/q=\Omega_\delta(n/a^2)$, so $n\le2^a p$
+eventually. These checks establish all of \eqref{eq:fit}.
+
+By Theorem~\ref{th:finite} the length $L=4s-2$ is admissible, with the
+stated growth of $\log\rr$. Together with Proposition~\ref{prop:gap},
+\[
+ \frac{m-536q^2}{g+538}-6
+ \ \le\ \Lambda(n,m,a)\ \le\
+ 1+\frac{m}{a-\lceil\log_2 a\rceil-3}.
+\]
+Writing $A_0=a-\lceil\log_2 a\rceil-3$, the upper bound on $\Lambda$
+gives $m/\Lambda\ge A_0-O(a^2/m)$. The lower bound gives
+\[
+ \frac m\Lambda\le
+ \frac{g+538}{1-(536q^2+6(g+538))/m}
+ =g+538+O_\delta(a^3/n).
+\]
+The two claims about the error follow since $g=a-\lfloor\log_2 a\rfloor+10$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:scale}]
+Put $L_0=\lfloor\eta n/a\rfloor$ and choose
+\[
+ s=\ceil{\frac{L_0+2}{4}},\qquad
+ \theta=\min\{1/8,(\delta-\eta)/2\},\qquad
+ p=\floor{\frac{\theta n}{536q}} .
+\]
+Append the extra labels in increasing order to extend the prescription
+from $L_0$ to $4s-2$. We have $p/q\to\infty$, $s/a\to\infty$,
+$e/n\to\theta$, $D/n\to\theta/268$, $L/n\to0$ and $4sg/n\to\eta$.
+Thus $\theta+\eta<\delta$ and $2\theta<1$ give the two space constraints
+in \eqref{eq:fit}. The others follow from these limits and $n/p=O_{\delta,\eta}(a)$.
+Now \eqref{eq:gain} gives the lower bound and \eqref{eq:up} the upper bound.
+\end{proof}
+
+\section{Checks and remaining questions}
+
+\paragraph{A finite example.}
+Take $a=64$, $p=q=1792$, $g=68$, $s=802\,816$,
+$m=1\,946\,025\,984$ and $n=2m$. These choices are checked directly in
+\eqref{eq:fit}. They give $L=3\,211\,262$, $D=6\,422\,526$,
+$e=1\,721\,236\,966$ and $k=2\,170\,815\,001$.
+Theorem~\ref{th:finite} yields
+\[
+ \mu(\pi_r)\ge1-r/2^{64}>1-2.11\cdot10^{-10}\quad(m\le r\le n),
+ \qquad \rr\ge112^{1792}/3>10^{3671}
+\]
+for the terminal ratio. This is an integer check of the parameters and
+the bounds. It does not require storing a permutation of that size.
+
+\paragraph{Computational tests.}
+The accompanying script also tests a smaller instance with
+$p=28$, $q=24$, $s=100$, $g=7$ and $n=720\,004$.
+These values are outside the sufficient parameter range of
+Theorem~\ref{th:finite}. They test the combinatorial maps. With increasing,
+decreasing and seeded random prescriptions, 27 selected words were decoded,
+including cases on both sides of the half-column boundary.
+Edge tests were imposed by conditioning, and failed quotas were repaired
+by adding points. Thus the sample frequencies do not estimate the probability
+in Lemma~\ref{lem:mass}.
+
+For one exterior selection including all of $K$, the script tested 81
+different choices of thresholds. Each gave two order-isomorphic witnesses
+in the respective words. Their common patterns were distinct and had
+$496\,283$ letters before the peak. In the short word a subword can have
+at most $\max(k,e+L)=360\,349$ letters before its maximum. Hence all 81
+are new. This check alone does not establish $\rr>1$. Separately, the
+script checked the parity products in Proposition~\ref{prop:gap} in
+$8\,490$ cases on permutations of lengths two through seven.
+
+\paragraph{Open questions.}
+Can the error in Theorem~\ref{th:cap} be made bounded throughout
+$a=o(\sqrt n)$? What is the best growth of $\log\rr$ within $O(n/a^2)$
+letters of the universal prescription limit? Finally, can exact
+maximization at each step, together with the prescribed tie rule, force
+the original cut inequality?
+
+The examples above use different parameter choices. In particular,
+the scaled instance tests the decoding maps outside the asymptotic
+regime. Its mark surplus has not been used to infer any growth rate.
+
+\clearpage
+\section{Verification and disclosure}
+
+\paragraph{Formal scope.}
+The companion repository \cite{repo} contains Lean 4.33.1 proofs using
+the registry's \code{SamePattern} relation. The finite gap bound and
+the two inequalities in \eqref{eq:two} are formalized. For the lower bound,
+the formal results include probability bounds, recovery under specified
+conditions and a conditional theorem combining the surplus and overlap
+estimates. The instantiation by the full grid construction, the assembly
+over all restrictions and the asymptotic deductions remain paper proofs.
+The verification does not supply a Lean solution to the registry problem.
+
+The replay script rebuilds the three pinned external source modules before
+checking the project files. The registry statement contains an open target.
+None of the 162 named results depends on its placeholder. The following
+counts refer to distinct declarations, including supporting lemmas.
+\begin{center}
+\small
+\begin{tabular}{lr}
+\hline
+Proof component & Named results\\ \hline
+Multiplicity and fresh overlap & 36\\
+Order constraint and parity products & 9\\
+Success probabilities and parameters & 25\\
+Grid and prefix recovery & 47\\
+Mark surplus and conditional overlap bound & 45\\ \hline
+Total & 162\\ \hline
+\end{tabular}
+\end{center}
+\paragraph{Contributions and status.}
+The project is published under the GitHub handle \code{snowmanonice}.
+The project owner selected the research direction and directed the
+investigation. OpenAI Codex (GPT-6) generated the mathematical arguments,
+drafted this text, wrote the Lean and Python code and ran the checks.
+Additional AI review was used to look for errors. This is a research
+preprint. Independent human verification of the full argument is invited.
+The manuscript is licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+The project's original code is licensed under Apache-2.0.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{3pt}
+\bibitem{ACFL}
+M.~H. Albert, M.~Coleman, R.~Flynn and I.~Leader.
+\emph{Permutations containing many patterns}.
+\href{https://arxiv.org/abs/math/0609771}{arXiv:math/0609771} (2006).
+
+\bibitem{BHT}
+D.~Bevan, C.~Homberger and B.~E. Tenner.
+\emph{Prolific permutations and permuted packings: downsets containing many large patterns}.
+\href{https://arxiv.org/abs/1608.06931}{arXiv:1608.06931} (2016).
+
+\bibitem{Harris}
+T.~E. Harris.
+\emph{A lower bound for the critical probability in a certain percolation process}.
+Proc. Cambridge Philos. Soc. \textbf{56} (1960).
+\href{https://doi.org/10.1017/S0305004100034241}{doi:10.1017/S0305004100034241}.
+
+\bibitem{Miller}
+A.~Miller.
+\emph{Asymptotic bounds for permutations containing many different patterns}.
+J. Combin. Theory Ser. A \textbf{116} (2009), 92--108.
+\href{https://doi.org/10.1016/j.jcta.2008.04.007}{doi:10.1016/j.jcta.2008.04.007}.
+
+\bibitem{OEIS}
+The On-Line Encyclopedia of Integer Sequences.
+\href{https://oeis.org/A371822}{A371822} and
+\href{https://oeis.org/A371823}{A371823}.
+
+\bibitem{parent}
+\code{qtyan0721}. Left to Solve, reduction
+\href{https://github.com/lefttosolve2/open-math-agents/pull/390177}{\#390177}.
+See the \href{https://lefttosolve.com/p/oeis-a371823.R2.H2.R2.H2}{marked overlap step}
+for the exact greedy hypothesis.
+
+\bibitem{cut}
+\code{snowmanonice}. Left to Solve, conditional reduction
+\href{https://github.com/lefttosolve2/open-math-agents/pull/405918}{\#405918}
+on cut ranks.
+
+\bibitem{repo}
+\code{snowmanonice}. \href{https://github.com/snowmanonice/permutation-pattern-overlap}{Companion proofs and reproducible tests}, version 1.0.
+\end{thebibliography}
+\end{document}

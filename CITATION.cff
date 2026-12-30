@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the research preprint and identify the version used."
+title: "Companion code for Pattern Overlap in Permutations with Many Distinct Patterns and Prescribed Initial Orders"
+type: software
+authors:
+  - name: snowmanonice
+    website: "https://github.com/snowmanonice"
+version: "1.0.0"
+date-released: 2026-12-30
+url: https://github.com/snowmanonice/permutation-pattern-overlap
+license: Apache-2.0
+repository-code: https://github.com/snowmanonice/permutation-pattern-overlap
+keywords:
+  - permutation patterns
+  - extremal combinatorics
+  - Lean
+preferred-citation:
+  type: unpublished
+  authors:
+    - name: snowmanonice
+  title: "Pattern Overlap in Permutations with Many Distinct Patterns and Prescribed Initial Orders"
+  year: 2026
+  version: "1.0.0"
+  url: "https://github.com/snowmanonice/permutation-pattern-overlap/releases/tag/v1.0.0"
+  license: CC-BY-4.0

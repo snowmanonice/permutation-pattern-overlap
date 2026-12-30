@@ -1,0 +1,12 @@
+# Checkouts used by the offline replay and generated Lean files
+/mathlib/
+/open-math-agents/
+/.replay-*/
+/replay.json
+__pycache__/
+*.olean
+*.olean.private
+*.olean.server
+*.ilean
+*.ir
+*.trace
